@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — WebStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E8192C;
+            --dark-red: #9B0000;
+            --black: #0a0a0a;
+            --dark: #111111;
+            --card-bg: #1a1a1a;
+            --white: #f5f5f5;
+            --gray: #888;
+            --web-color: rgba(232, 25, 44, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 17px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Павутина на фоні */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(232,25,44,0.04) 60px, rgba(232,25,44,0.04) 61px),
+                repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(232,25,44,0.04) 60px, rgba(232,25,44,0.04) 61px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Діагональна павутина SVG */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M100 100 L200 0 M100 100 L200 50 M100 100 L200 100 M100 100 L200 150 M100 100 L200 200 M100 100 L150 200 M100 100 L100 200 M100 100 L50 200 M100 100 L0 200 M100 100 L0 150 M100 100 L0 100 M100 100 L0 50 M100 100 L0 0 M100 100 L50 0 M100 100 L100 0 M100 100 L150 0' stroke='rgba(232,25,44,0.06)' stroke-width='0.5' fill='none'/%3E%3Ccircle cx='100' cy='100' r='20' stroke='rgba(232,25,44,0.05)' fill='none'/%3E%3Ccircle cx='100' cy='100' r='50' stroke='rgba(232,25,44,0.04)' fill='none'/%3E%3Ccircle cx='100' cy='100' r='80' stroke='rgba(232,25,44,0.03)' fill='none'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--red);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            box-shadow: 0 2px 30px rgba(232,25,44,0.3);
+        }
+
+        .nav-logo {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            color: var(--red);
+            text-decoration: none;
+            text-shadow: 0 0 20px rgba(232,25,44,0.6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo span {
+            color: var(--white);
+        }
+
+        .nav-logo::before {
+            content: '🕷️';
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 2px;
+            background: var(--red);
+            transition: all 0.2s;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after { width: 80%; }
+        .nav-links a:hover { color: var(--red); }
+
+        .nav-links .btn-logout {
+            background: var(--red);
+            color: white;
+            border-radius: 4px;
+            padding: 8px 18px;
+        }
+        .nav-links .btn-logout:hover {
+            background: var(--dark-red);
+            color: white;
+        }
+        .nav-links .btn-logout::after { display: none; }
+
+        .nav-links .btn-login {
+            border: 2px solid var(--red);
+            color: var(--red);
+            border-radius: 4px;
+        }
+        .nav-links .btn-login:hover {
+            background: var(--red);
+            color: white;
+        }
+        .nav-links .btn-login::after { display: none; }
+
+        /* MAIN CONTENT */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        /* PAGE TITLE */
+        .page-title {
+            font-family: 'Bangers', cursive;
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            color: var(--white);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .page-title span { color: var(--red); }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-subtitle::before {
+            content: '';
+            display: inline-block;
+            width: 40px; height: 2px;
+            background: var(--red);
+        }
+
+        /* FOOTER */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(232,25,44,0.2);
+            color: var(--gray);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        footer span { color: var(--red); }
+
+        /* Анімація появи */
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        main > * {
+            animation: fadeInUp 0.4s ease both;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-logo">Web<span>Store</span></a>
+        <ul class="nav-links">
+            <li><a href="/">Каталог</a></li>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li><a href="/Home/Library">Бібліотека</a></li>
+                <li><a href="/Home/Profile">Профіль</a></li>
+                <li><a href="/Home/Logout" class="btn-logout">Вийти</a></li>
+            }
+            else
+            {
+                <li><a href="/Home/Library" class="btn-login">Увійти</a></li>
+            }
+        </ul>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>© 2026 <span>WebStore</span> — With great power comes great responsibility</p>
+    </footer>
+</body>
+</html>
