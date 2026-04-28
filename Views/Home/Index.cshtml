@@ -4,124 +4,86 @@
 }
 
 <style>
-    .hero {
-        text-align: center;
-        padding: 3rem 0 2rem;
-        position: relative;
+    .catalog-hero {
+        padding: 2rem 0 1.5rem;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+        margin-bottom: 1.5rem;
     }
 
     .hero-eyebrow {
-        font-size: 0.85rem;
-        letter-spacing: 6px;
+        font-size: 11px;
+        letter-spacing: 4px;
         text-transform: uppercase;
-        color: var(--red);
-        margin-bottom: 1rem;
+        color: #888;
+        margin-bottom: 0.5rem;
     }
 
     .hero-title {
-        font-family: 'Bangers', cursive;
-        font-size: clamp(3rem, 8vw, 6rem);
-        letter-spacing: 6px;
-        line-height: 1;
-        color: var(--white);
-        text-shadow: 4px 4px 0 var(--dark-red);
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        font-weight: 500;
+        color: #111;
+        margin: 0 0 0.4rem;
+        letter-spacing: -0.5px;
     }
 
-    .hero-title span { color: var(--red); }
-
-    .hero-desc {
-        margin-top: 1rem;
-        color: var(--gray);
-        font-size: 1.1rem;
-        letter-spacing: 1px;
+    .hero-title em {
+        font-style: normal;
+        color: #1a6bc4;
     }
 
-    .hero-divider {
-        width: 100px;
-        height: 3px;
-        background: linear-gradient(90deg, transparent, var(--red), transparent);
-        margin: 1.5rem auto;
+    .hero-sub {
+        font-size: 14px;
+        color: #888;
     }
 
     /* GRID */
     .games-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 1.5rem;
-        margin-top: 2rem;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 1rem;
     }
 
     .game-card {
-        background: var(--card-bg);
-        border: 1px solid rgba(232,25,44,0.15);
-        border-radius: 8px;
+        background: #fff;
+        border: 1px solid rgba(0,0,0,0.08);
+        border-radius: 12px;
         overflow: hidden;
-        transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        transition: border-color 0.2s, box-shadow 0.2s;
         position: relative;
         cursor: pointer;
     }
 
-    .game-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, var(--dark-red), var(--red));
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.3s;
-    }
-
-    .game-card:hover::before { transform: scaleX(1); }
-
     .game-card:hover {
-        transform: translateY(-6px);
-        border-color: var(--red);
-        box-shadow: 0 12px 40px rgba(232,25,44,0.25);
+        border-color: #1a6bc4;
+        box-shadow: 0 4px 20px rgba(26,107,196,0.1);
     }
 
     .card-thumb {
-        width: 100%;
-        height: 140px;
-        background: linear-gradient(135deg, #1a0000 0%, #2d0a0a 50%, #1a0000 100%);
+        height: 120px;
+        background: #f5f5f4;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 3.5rem;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .card-thumb::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: repeating-linear-gradient(
-            45deg,
-            transparent,
-            transparent 10px,
-            rgba(232,25,44,0.03) 10px,
-            rgba(232,25,44,0.03) 11px
-        );
+        font-size: 2.4rem;
     }
 
     .card-body {
-        padding: 1.2rem;
+        padding: 0.9rem 1rem 1rem;
     }
 
     .card-genre {
-        font-size: 0.7rem;
+        font-size: 11px;
         letter-spacing: 3px;
         text-transform: uppercase;
-        color: var(--red);
-        margin-bottom: 0.4rem;
+        color: #888;
+        margin-bottom: 0.35rem;
     }
 
     .card-title {
-        font-family: 'Bangers', cursive;
-        font-size: 1.5rem;
-        letter-spacing: 2px;
-        color: var(--white);
+        font-size: 16px;
+        font-weight: 500;
+        color: #111;
         margin-bottom: 0.8rem;
     }
 
@@ -132,58 +94,49 @@
     }
 
     .card-price {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: var(--red);
+        font-size: 15px;
+        font-weight: 500;
+        color: #111;
     }
 
     .card-btn {
-        background: transparent;
-        border: 1px solid var(--red);
-        color: var(--red);
+        font-size: 12px;
         padding: 5px 14px;
-        font-family: 'Rajdhani', sans-serif;
-        font-weight: 700;
-        font-size: 0.85rem;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        border-radius: 3px;
+        border: 1px solid rgba(0,0,0,0.15);
+        border-radius: 8px;
+        background: transparent;
+        color: #111;
         cursor: pointer;
-        transition: all 0.2s;
         text-decoration: none;
+        transition: background 0.15s;
+        font-family: inherit;
     }
 
     .card-btn:hover {
-        background: var(--red);
-        color: white;
+        background: #f5f5f4;
+        color: #111;
     }
 
-    /* Стікер "NEW" */
+    /* Стікер NEW */
     .badge-new {
         position: absolute;
-        top: 10px; right: 10px;
-        background: var(--red);
-        color: white;
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 2px;
-        padding: 3px 8px;
-        border-radius: 2px;
+        top: 10px;
+        left: 10px;
+        background: #dbeafe;
+        color: #1a6bc4;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        padding: 2px 8px;
+        border-radius: 4px;
         z-index: 2;
     }
-
-    /* Анімація карток */
-    .game-card:nth-child(1) { animation-delay: 0.05s; }
-    .game-card:nth-child(2) { animation-delay: 0.10s; }
-    .game-card:nth-child(3) { animation-delay: 0.15s; }
-    .game-card:nth-child(4) { animation-delay: 0.20s; }
 </style>
 
-<div class="hero">
-    <p class="hero-eyebrow">🕸️ Найкращі ігри всесвіту</p>
-    <h1 class="hero-title">Game <span>Catalog</span></h1>
-    <p class="hero-desc">Обирай, купуй, грай — твоя бібліотека чекає</p>
-    <div class="hero-divider"></div>
+<div class="catalog-hero">
+    <p class="hero-eyebrow">Найкращі ігри всесвіту</p>
+    <h1 class="hero-title">Game <em>Catalog</em></h1>
+    <p class="hero-sub">Обирай, купуй, грай — твоя бібліотека чекає</p>
 </div>
 
 <div class="games-grid">
