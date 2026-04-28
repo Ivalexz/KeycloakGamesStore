@@ -105,3 +105,4 @@ D:\it_step\c#\KCDemo\HWProject\obj\Debug\net10.0\refint\HWProject.dll
 D:\it_step\c#\KCDemo\HWProject\obj\Debug\net10.0\HWProject.pdb
 D:\it_step\c#\KCDemo\HWProject\obj\Debug\net10.0\HWProject.genruntimeconfig.cache
 D:\it_step\c#\KCDemo\HWProject\obj\Debug\net10.0\ref\HWProject.dll
+D:\it_step\c#\KCDemo\HWProject\obj\Debug\net10.0\HWProject.sourcelink.json
